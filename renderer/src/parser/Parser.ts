@@ -99,7 +99,7 @@
 //    parseAtzoatlRooms), Mirrored Tablet, Filled Coffin (parseItemLevel reads
 //    Corpse Level, parseFilledCoffin), Scrying Orb, Mercenary Warrant
 //    (parseMercenary, parseMercenaryGems x6). Category-gated: Charts
-//    (parseChart), Sentinels (parseSentinelCharge).
+//    (parseChart).
 
 import { Result, ok, err } from 'neverthrow'
 import {
@@ -174,7 +174,6 @@ const parsers: Array<ParserFn | { virtual: VirtualParserFn }> = [
   parseFilledCoffin,
   parseMirrored,
   parseSplit,
-  parseSentinelCharge,
   parseFacetorsLens,
   parseScryingOrb,
   parseMercenary,
@@ -1108,18 +1107,6 @@ function parseTincture (section: string[], item: ParsedItem) {
     return 'SECTION_PARSED'
   }
 
-  return 'SECTION_SKIPPED'
-}
-
-function parseSentinelCharge (section: string[], item: ParsedItem) {
-  if (item.category !== ItemCategory.Sentinel) return 'PARSER_SKIPPED'
-
-  if (section.length === 1) {
-    if (section[0].startsWith(_$.SENTINEL_CHARGE)) {
-      item.sentinelCharge = parseInt(section[0].slice(_$.SENTINEL_CHARGE.length), 10)
-      return 'SECTION_PARSED'
-    }
-  }
   return 'SECTION_SKIPPED'
 }
 
